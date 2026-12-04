@@ -32,12 +32,27 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'middleName' => ['required', 'string', 'max:255'],
+            'lastName' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'min:18', 'max:20'],
+            'login' => ['required', 'string', 'max:255', 'unique:'.User::class],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'required' => 'Поле обязательно для заполнения',
+            'email.unique' => 'Этот email уже занят',
+            'login.unique' => 'Этот логин уже занят',
+            'phone.min' => 'Введите корректный номер телефона',
+            'confirmed' => 'Пароли не совпадают',
         ]);
 
         $user = User::create([
             'name' => $request->name,
+            'middleName' => $request->middleName,
+            'lastName' => $request->lastName,
+            'phone' => $request->phone,
+            'login' => $request->login,
+            'role' => 'patient',
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
@@ -46,6 +61,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('dashboard', absolute: false))->with('success', 'Вы успешно зарегестрировались');
     }
 }

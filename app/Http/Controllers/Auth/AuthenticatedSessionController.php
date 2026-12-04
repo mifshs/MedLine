@@ -28,7 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if (auth()->user()->isAdmin()) {
+            return redirect()->route('admin.index');
+        }
+
+        return redirect()->intended(route('dashboard', absolute: false))->with('success', 'Вы вошли в аккаунт');
     }
 
     /**
