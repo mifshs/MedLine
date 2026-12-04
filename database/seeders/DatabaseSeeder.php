@@ -19,47 +19,32 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['новая', 'подтверждена', 'прием состоялся', 'отменена'] as $statusName) {
-            Status::create(['name' => $statusName]);
-        }
+        Status::insert([
+            ['name' => 'новая'],
+            ['name' => 'подтверждена'],
+            ['name' => 'прием состоялся'],
+            ['name' => 'отменена'],
+        ]);
 
         User::create([
-            'name' => 'Админ',
+            'name' => 'Администратор',
             'phone' => '+7 (999) 000-00-00',
             'email' => 'admin@medline.ru',
-            'login' => 'admin',
-            'password' => Hash::make('admin'),
+            'login' => 'administrator',
+            'password' => Hash::make('administrator'),
             'role' => 'admin',
         ]);
 
-        User::create([
-            'name' => 'Алексей',
-            'middleName' => 'Алексеевич',
-            'lastName' => 'Алексеев',
-            'phone' => '+7 (999) 999-99-99',
-            'email' => 'patient@medline.ru',
-            'login' => 'patient',
-            'password' => Hash::make('patient'),
-            'role' => 'patient',
+        Specialization::insert([
+            ['name' => 'Терапевт'],
+            ['name' => 'Хирург'],
+            ['name' => 'Кардиолог'],
         ]);
 
-        $specs = [
-            'Терапевт' => ['Иванов Иван Иванович'],
-            'Хирург' => ['Волков Михаил Михайлович'],
-            'Кардиолог' => ['Дубынин Гордей Гордеевич'],
-            'Невролог' => ['Козлов Дмитрий Дмитриевич'],
-        ];
-
-        foreach ($specs as $specName => $doctors)
-        {
-            $spec = Specialization::create(['name' => $specName]);
-            foreach ($doctors as $docName)
-            {
-                Doctor::create([
-                    'specialization_id' => $spec->id,
-                    'full_name' => $docName,
-                ]);
-            }
-        }
+        Doctor::insert([
+            ['specialization_id' => 1, 'full_name' => 'Иванов Иван Иванович'],
+            ['specialization_id' => 2, 'full_name' => 'Волков Михаил Михайлович'],
+            ['specialization_id' => 3, 'full_name' => 'Дубынин Гордей Гордеевич'],
+        ]);
     }
 }

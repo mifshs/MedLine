@@ -11,7 +11,7 @@
 
                 <div>
             <x-input-label for="middleName" :value="__('Отчество')" />
-            <x-text-input id="middleName" class="block mt-1 w-full" type="text" nameame="middleName" :value="old('middleName')" required autofocus autocomplete="middleName" />
+            <x-text-input id="middleName" class="block mt-1 w-full" type="text" name="middleName" :value="old('middleName')" required autofocus autocomplete="middleName" />
             <x-input-error :messages="$errors->get('middleName')" class="mt-2" />
         </div>
 
@@ -22,15 +22,15 @@
         </div>
 
         <div>
-            <x-input-label for="login" :value="__('Логин')" />
-            <x-tel-input id="login" class="block mt-1 w-full" type="text" name="login" :value="old('login')" required autofocus autocomplete="login" />
-            <x-input-error :messages="$errors->get('login')" class="mt-2" />
+            <x-input-label for="phone" :value="__('Телефон')" />
+            <x-tel-input id="phone" class="block mt-1 w-full" name="phone" :value="old('phone')" required autofocus autocomplete="phone" />
+            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
         </div>
 
                 <div>
-            <x-input-label for="phone" :value="__('Телефон')" />
-            <x-text-input id="phone" class="block mt-1 w-full" type="text" name="phone" :value="old('phone')" required autofocus autocomplete="phone" />
-            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+            <x-input-label for="login" :value="__('Логин')" />
+            <x-text-input id="login" class="block mt-1 w-full" type="text" name="login" :value="old('login')" required autofocus autocomplete="login" />
+            <x-input-error :messages="$errors->get('login')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
