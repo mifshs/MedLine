@@ -1,32 +1,53 @@
 <?php
 
+use App\Livewire\Auth\Login;
 use App\Models\User;
+use Livewire\Livewire;
 
-test('login screen can be rendered', function () {
+test('login screen can be rendered without spelling typos', function () {
     $response = $this->get('/login');
 
-    $response->assertStatus(200);
+    $response->assertOk()
+        ->assertSee('Зарегистрироваться')
+        ->assertSee('Запомнить меня')
+        ->assertDontSee('Зарегестриоваться')
+        ->assertDontSee('Запоминть меня');
 });
 
-test('users can authenticate using the login screen', function () {
+test('patients can authenticate using their login', function () {
     $user = User::factory()->create();
 
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ]);
+    Livewire::test(Login::class)
+        ->set('login', $user->login)
+        ->set('password', 'password')
+        ->call('authenticate')
+        ->assertHasNoErrors()
+        ->assertRedirect(route('dashboard', absolute: false));
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $this->assertAuthenticatedAs($user);
+});
+
+test('admins are redirected to admin panel after login', function () {
+    $admin = User::factory()->admin()->create();
+
+    Livewire::test(Login::class)
+        ->set('login', $admin->login)
+        ->set('password', 'password')
+        ->call('authenticate')
+        ->assertHasNoErrors()
+        ->assertRedirect(route('admin.index'));
+
+    $this->assertAuthenticatedAs($admin);
 });
 
 test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 
-    $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'wrong-password',
-    ]);
+    Livewire::test(Login::class)
+        ->set('login', $user->login)
+        ->set('password', 'wrong-password')
+        ->call('authenticate')
+        ->assertHasErrors(['login']);
 
     $this->assertGuest();
 });
